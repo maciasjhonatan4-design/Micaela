@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Micaela</title>
+    <style>
+        body {
+            background-color: #000;
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            cursor: pointer;
+        }
+        
+        #nombreCentral {
+            color: #ff6b9d;
+            font-size: 4em;
+            text-align: center;
+            z-index: 100;
+            padding: 40px;
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            transition: all 0.3s;
+            user-select: none;
+            box-shadow: 0 0 25px rgba(255, 107, 157, 0.6);
+            text-shadow: 0 0 10px currentColor;
+            animation: latido 1.5s infinite alternate;
+        }
+        
+        @keyframes latido {
+            0% {
+                transform: scale(1);
+                text-shadow: 0 0 10px #ff6b9d;
+                box-shadow: 0 0 25px rgba(255, 107, 157, 0.6);
+            }
+            100% {
+                transform: scale(1.1);
+                text-shadow: 0 0 20px #ff6b9d, 0 0 30px #ff6b9d;
+                box-shadow: 0 0 40px rgba(255, 107, 157, 0.9),
+                            0 0 60px rgba(255, 107, 157, 0.4);
+            }
+        }
+        
+        #nombreCentral:hover {
+            animation: none;
+            transform: scale(1.15);
+            color: #ff3d7f;
+            text-shadow: 0 0 25px #ff3d7f, 0 0 40px #ff3d7f;
+            box-shadow: 0 0 50px rgba(255, 61, 127, 0.9),
+                        0 0 80px rgba(255, 61, 127, 0.5);
+        }
+        
+        .elementoLluvia {
+            position: absolute;
+            top: -100px;
+            animation: caer linear forwards;
+            text-shadow: 0 0 15px currentColor;
+            opacity: 0.9;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        
+        @keyframes caer {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="nombreCentral">Micaela</div>
+
+    <script>
+        const mensajeCompleto = "te quiero mucho mi niña hermosa ❤️";
+        const palabras = mensajeCompleto.split(" ");
+        const simbolos = ['❤️', '🌹', '🌸', '💐', '🌺', '🌷', '💖', '💕', '💘', '💝', '💓', '✨', '🌟'];
+        let indicePalabra = 0;
+        let lluviaActiva = false;
+        let intervaloPalabra;
+        
+        const coloresPorPalabra = {
+            "me": "#ff6b6b",
+            "gustas": "#48dbfb",
+            "mucho": "#1dd1a1",
+            "mi": "#feca57",
+            "niña": "#f368e0",
+            "hermosa": "#5f27cd",
+            "❤️": "#ff9ff3"
+        };
+        
+        const nombreCentral = document.getElementById('nombreCentral');
+        
+        function controlarLluvia() {
+            if (!lluviaActiva) {
+                lluviaActiva = true;
+                indicePalabra = 0;
+                intervaloPalabra = setInterval(crearLluvia, 300);
+            } else {
+                indicePalabra = (indicePalabra + 1) % palabras.length;
+            }
+        }
+        
+        function crearLluvia() {
+            const palabraActual = palabras[indicePalabra];
+            const color = coloresPorPalabra[palabraActual] || "#ffffff";
+            
+            crearElemento(palabraActual, color, 1.8 + Math.random() * 1.5);
+            
+            const numSimbolos = 2 + Math.floor(Math.random() * 3);
+            for (let i = 0; i < numSimbolos; i++) {
+                setTimeout(() => {
+                    const simbolo = simbolos[Math.floor(Math.random() * simbolos.length)];
+                    crearElemento(simbolo, color, 1.2 + Math.random() * 1.0);
+                }, i * 150);
+            }
+        }
+        
+        function crearElemento(texto, color, tamaño) {
+            const elemento = document.createElement('div');
+            elemento.className = 'elementoLluvia';
+            elemento.textContent = texto;
+            elemento.style.color = color;
+            elemento.style.fontSize = `${tamaño}em`;
+            
+            const left = 50 + Math.random() * (window.innerWidth - 100);
+            elemento.style.left = `${left}px`;
+            
+            const duracion = 3 + Math.random() * 3;
+            elemento.style.animationDuration = `${duracion}s`;
+            
+            if (texto.length === 1 || texto === '❤️') {
+                const rotacion = -15 + Math.random() * 30;
+                elemento.style.transform = `rotate(${rotacion}deg)`;
+            }
+            
+            document.body.appendChild(elemento);
+            
+            elemento.addEventListener('animationend', function() {
+                elemento.remove();
+            });
+        }
+        
+        function lluviaDecorativa() {
+            const simbolo = simbolos[Math.floor(Math.random() * simbolos.length)];
+            const color = ['#ff6b6b', '#f368e0', '#ff9ff3'][Math.floor(Math.random() * 3)];
+            
+            crearElemento(simbolo, color, 1.5 + Math.random() * 1.0);
+            
+            setTimeout(lluviaDecorativa, 300 + Math.random() * 600);
+        }
+        
+        lluviaDecorativa();
+        
+        nombreCentral.addEventListener('click', controlarLluvia);
+        
+        window.addEventListener('resize', function() {
+            document.querySelectorAll('.elementoLluvia').forEach(el => {
+                if (parseFloat(el.style.left) > window.innerWidth) {
+                    el.style.left = `${50 + Math.random() * (window.innerWidth - 100)}px`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
